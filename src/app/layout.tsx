@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Host_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { SITE } from "@/content/site";
 import Chrome from "@/components/chrome/Chrome";
 import "./globals.css";
 
 // Host Grotesk at regular weight carries the whole site; size and spacing do the work, not boldness.
-const host = Host_Grotesk({ subsets: ["latin"], variable: "--font-host", display: "swap" });
+const host = localFont({ src: "./host-grotesk.woff2", weight: "300 800", variable: "--font-host", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
