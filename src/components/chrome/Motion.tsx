@@ -42,22 +42,13 @@ export function Choreographer() {
     document.documentElement.classList.add("motion-ready");
     const { gsap, ScrollTrigger, SplitText } = motion();
 
-    // The contact footer waits under the page. Keep it transparent (still focusable) until the page's end is a screen
-    // away, so it never counts as the first screen's content and costs nothing until needed.
-    const footer = document.querySelector<HTMLElement>(".contact");
     const page = document.querySelector<HTMLElement>(".page");
-    const near = footer && page ? ScrollTrigger.create({
-      trigger: page, start: "bottom 200%",
-      onUpdate: (st) => footer.classList.toggle("is-near", st.progress > 0),
-      onRefresh: (st) => footer.classList.toggle("is-near", st.progress > 0),
-    }) : null;
-    // once the page has slid off the footer, the dark menu button would vanish into it: swap its colour
     const over = page ? ScrollTrigger.create({
       trigger: page, start: "bottom 90px",
       onUpdate: (st) => document.documentElement.classList.toggle("over-dark", st.progress > 0),
       onRefresh: (st) => document.documentElement.classList.toggle("over-dark", st.progress > 0),
     }) : null;
-    const stop = () => { near?.kill(); over?.kill(); document.documentElement.classList.remove("over-dark"); };
+    const stop = () => { over?.kill(); document.documentElement.classList.remove("over-dark"); };
     if (reducedMotion()) return stop;
     const base = transitionState.enterDelay;
     const delayOf = (el: Element) => base + parseFloat((el as HTMLElement).dataset.delay ?? "0");
@@ -100,13 +91,6 @@ export function Choreographer() {
 
 
 
-      // the footer rises into place as the page uncovers it, and the page's bowed edge flattens
-      if (footer && page) {
-        const uncover = { trigger: page, start: "bottom bottom", end: "bottom top", scrub: true };
-        gsap.fromTo(footer.querySelector(".contact-inner"), { yPercent: -28 }, { yPercent: 0, ease: "none", scrollTrigger: uncover });
-        const curve = page.querySelector(".page-curve");
-        if (curve) gsap.fromTo(curve, { height: "9vw" }, { height: 0, ease: "none", scrollTrigger: uncover });
-      }
 
       gsap.utils.toArray<HTMLElement>("[data-zoom]").forEach((el) => {
         gsap.fromTo(el.children, { scale: 1.14 }, { scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "center 45%", scrub: true } });
