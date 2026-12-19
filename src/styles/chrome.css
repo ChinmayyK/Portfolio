@@ -76,3 +76,13 @@
   .menu-inner { gap: 1.75rem; padding-top: 6rem; }
   .menu .menu-link { font-size: min(3rem, 6.4vh); padding-block: .2rem; }
 }
+
+.topbar-nav { align-items: center; font-weight: 500; }
+.topbar-nav .topbar-resume {
+  display: inline-flex; align-items: center; gap: .6rem; padding: .58rem 1.12rem;
+  border: 1px solid #14141355; border-radius: 99rem;
+  transition: color .3s, background-color .3s;
+}
+@media (hover:hover) {
+  .topbar-resume:hover { color: var(--color-paper); background: var(--color-ink); }
+}

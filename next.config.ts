@@ -1,9 +1,17 @@
 import type { NextConfig } from "next";
 
-// Static export: `next build` writes plain HTML/CSS/JS to out/, which Cloudflare Pages serves as is.
+const dev = process.env.NODE_ENV === "development";
 const nextConfig: NextConfig = {
-  output: "export",
+  // Cloudflare serves out/ and handles public/_redirects in production.
+  output: dev ? undefined : "export",
+  devIndicators: false,
   images: { unoptimized: true },
 };
+
+if (dev) {
+  nextConfig.redirects = async () => [
+    { source: "/resume", destination: "/Chinmay_Kudalkar_Resume.pdf", permanent: false },
+  ];
+}
 
 export default nextConfig;

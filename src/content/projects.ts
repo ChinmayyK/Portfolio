@@ -6,7 +6,7 @@ export type Decision = Block & { tradeoff: string };
 export type Shot = { src: string; alt: string; w: number; h: number };
 
 export type Project = {
-  slug: "link-all" | "fleetdesk" | "blockvault";
+  slug: "link-all" | "fleetdesk" | "blockvault" | "streamdisk";
   index: string;
   title: string;
   kind: "Personal project" | "Professional work" | "College project";
@@ -37,6 +37,7 @@ export const SHOTS = {
   linuxDevices: img("linkall-linux-devices", "Link All on Linux: this computer, send actions and paired devices", 1026, 762),
   androidHome: img("linkall-android-home", "Link All on Android: home, with the phone linked to three devices", 640, 1431),
   androidDevices: img("linkall-android-devices", "Link All on Android: a paired computer's page", 640, 1431),
+  settings: img("streamdisk-settings", "StreamDisk settings for files kept on this Mac", 1200, 1096),
   streamdisk: img("streamdisk-welcome", "StreamDisk's welcome window on macOS", 1280, 1408),
 } satisfies Record<string, Shot>;
 
@@ -49,7 +50,7 @@ export const PROJECTS: Project[] = [
     category: "Cross-platform app",
     context: "Solo, open source",
     years: "2026 – now",
-    summary: "Phones and computers that work as one, over your own network, with no cloud.",
+    summary: "Share a clipboard, mirror notifications and control your computer from your phone over your local network.",
     platforms: ["Android", "macOS", "Windows", "Linux"],
     stack: ["Rust", "Swift · SwiftUI", "Kotlin · Jetpack Compose", "C# · WinUI 3", "GTK 4 · libadwaita"],
     role: "Designed and built alone: the protocol, the Rust core, all four native apps, packaging and store releases.",
@@ -100,7 +101,7 @@ export const PROJECTS: Project[] = [
     category: "Fleet platform",
     context: "Internship at ideaForge",
     years: "Aug 2026 – now",
-    summary: "Booking, dispatch and live tracking for a company's vehicles, on web and phones.",
+    summary: "Book a ride, assign a driver and follow the trip live across web and mobile.",
     platforms: ["Web", "Android", "iOS"],
     stack: ["TypeScript", "NestJS", "PostgreSQL · Prisma", "React", "React Native · Expo", "Socket.IO · Redis", "BullMQ"],
     role: "Sole developer, end to end: the API, the web app, the mobile apps, deployment and operations.",
@@ -146,7 +147,7 @@ export const PROJECTS: Project[] = [
     category: "Document vault",
     context: "College project, built alone",
     years: "Dec 2025 – Jun 2026",
-    summary: "A document vault that can prove a redacted copy hides only what was blacked out.",
+    summary: "Share a redacted document and prove the visible text still matches the original.",
     platforms: ["Web"],
     stack: ["TypeScript · React", "Python · Flask · FastAPI", "Rust", "Solidity · Hardhat", "Circom · snarkjs", "MongoDB · Redis · MinIO · IPFS"],
     role: "Built alone as a college project: the web app, the API and its workers, the redaction service, the Rust encryption service, the contracts and the proof circuit.",
@@ -182,16 +183,50 @@ export const PROJECTS: Project[] = [
       "Source on GitHub, with tests and CI across the frontend, the API, the redaction service and the contracts.",
     ],
   },
-];
 
-export const ALSO = [
   {
+    slug: "streamdisk",
+    index: "04",
     title: "StreamDisk",
     category: "macOS app",
-    kind: "Personal project · in progress",
+    kind: "Personal project",
+    context: "Open source",
     years: "2026 – now",
-    line: "A native macOS app that mounts Google Drive in Finder and streams files on demand, through its own NFSv3 server written in Swift.",
-    href: "https://github.com/ChinmayyK/StreamDisk",
+    summary: "Open Google Drive files in Finder and stream just the parts your Mac needs.",
+    platforms: ["macOS"],
+    stack: ["Swift 6", "NFSv3", "Google Drive API", "Keychain"],
+    role: "I built the Swift app and the local file server that turns Finder reads into requests to Google Drive.",
+    links: [
+      { label: "Website", href: "https://streamdisk.chinmaykudalkar.com" },
+      { label: "Source", href: "https://github.com/ChinmayyK/StreamDisk" },
+    ],
+    problem: [
+      "You want to watch a few minutes of a large video in Drive. Why download the whole thing first?",
+      "StreamDisk makes files in its Google Drive folder appear as ordinary files in Finder. A video player can read the beginning, check the index at the end and jump to a scene in the middle.",
+    ],
+    architecture: {
+      intro: "A small file server runs on the Mac. To Finder it looks like a mounted disk. To Drive it looks like an app asking for specific ranges of bytes.",
+      notes: [
+        { title: "Mount", body: "The built-in macOS NFS client talks to a Swift server on the same machine." },
+        { title: "Read", body: "The server translates a file offset and length into an HTTP range request." },
+        { title: "Reuse", body: "A memory cache keeps 1 MiB chunks available for nearby reads." },
+      ],
+    },
+    challenges: [
+      { title: "A video starts at both ends", body: "Players often look for an index near the end of a file before playing the beginning. StreamDisk fetches the tail when you open the file." },
+      { title: "A seek changes the queue", body: "When you skip ahead, the app cancels read-ahead for the old position. Bytes blocking playback take priority at the new position." },
+    ],
+    decisions: [
+      { title: "Use the Mac’s NFS client", body: "The app mounts a local server with the client already in macOS.", tradeoff: "This avoids a kernel extension. It also means the app has to handle the file operations that Finder expects." },
+      { title: "Limit Drive access", body: "StreamDisk uses the drive.file scope.", tradeoff: "The app only sees files it adds to Drive. Existing files elsewhere in the account stay outside the mount." },
+    ],
+    lessons: [
+      { title: "Read order matters", body: "A video player can stall while a large download is making steady progress. What matters is whether the next byte the player asked for has arrived." },
+    ],
+    outcomes: [
+      "Files open directly in Mac apps, including QuickTime and VLC.",
+      "The Swift source and tests are available on GitHub.",
+    ],
   },
 ];
 

@@ -96,7 +96,7 @@ export function TLink({ href, label, onClick, ...rest }: TLinkProps) {
           if (url.hash) {
             scrollToTarget(url.hash);
             history.replaceState(null, "", url.hash);
-          } else scrollToTarget(0);
+          } else { scrollToTarget(0); history.replaceState(null, "", url.pathname); }
         }
       }}
       onNavigate={(e) => {

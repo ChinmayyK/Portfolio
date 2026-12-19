@@ -8,6 +8,7 @@ import { DUR, EASE, STAGGER, motion, reducedMotion } from "@/lib/motion";
 import { lenis } from "@/lib/scroll";
 import { TLink } from "./Transition";
 import Magnetic from "./Magnetic";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 
 /**
  * The top bar scrolls away with the page. Past the first screen a round menu button takes over,
@@ -75,7 +76,7 @@ export default function Header() {
           {NAV.map((n) => (
             <Magnetic key={n.href} strength={0.3}><TLink href={n.href} label={n.label} className="uhover">{n.label}</TLink></Magnetic>
           ))}
-          <Magnetic strength={0.3}><a href={SITE.resume} className="uhover">Résumé</a></Magnetic>
+          <Magnetic strength={0.3}><a href={SITE.resume} className="topbar-resume">Résumé <ArrowUpRightIcon size={17} aria-hidden="true" /></a></Magnetic>
         </nav>
       </header>
 
