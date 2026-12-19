@@ -230,4 +230,15 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+export const ALSO = [
+  {
+    title: "StreamDisk",
+    category: "macOS app",
+    kind: "Personal project · in progress",
+    years: "2026 – now",
+    line: "A native macOS app that mounts Google Drive in Finder and streams files on demand, through its own NFSv3 server written in Swift.",
+    href: "https://github.com/ChinmayyK/StreamDisk",
+  },
+];
+
 export const projectBySlug = (slug: string) => PROJECTS.find((p) => p.slug === slug);
