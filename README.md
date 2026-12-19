@@ -4,7 +4,7 @@ My portfolio. Next.js (App Router, static export), TypeScript, Tailwind CSS v4, 
 
 ```bash
 npm install
-npm run dev        # http://localhost:3006
+npm run dev        # http://localhost:3000
 npm run build      # static export to out/
 npm run lint
 npm run typecheck
@@ -16,7 +16,7 @@ npm run typecheck
 - `src/content/projects.ts`: projects and the case-study text, which renders `/work/[slug]`.
 - `public/img/`: real product captures (light theme).
 - `src/components/chrome/`: shared frame (menu, page transitions, smooth scroll, motion choreographer, cursor, magnetic buttons).
-- `src/components/hero/Hero.tsx`: the hero and its inspector lens.
+- `src/components/hero/Hero.tsx`: the introduction and its playable desktop companion.
 - `src/styles/`: component styles; tokens are in `src/app/globals.css`.
 
 Pages stay server-rendered and declare motion with data attributes (`data-split`, `data-reveal`, `data-stagger`, `data-parallax`, `data-draw`). One client component, `Choreographer`, wires them up on each route. Everything respects `prefers-reduced-motion`.
