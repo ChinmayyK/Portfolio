@@ -2,6 +2,7 @@
 .hung {
   position: relative; display: flex; flex-direction: column; justify-content: space-between;
   gap: clamp(2.5rem, 7svh, 4.5rem);
+  container-type: inline-size;
   min-height: 100svh; padding: 7rem max(var(--gutter), (100% - 88rem) / 2) clamp(2rem, 6svh, 3.5rem);
   overflow: clip;
   background: radial-gradient(120% 90% at 22% 8%, #faf9f5, transparent 70%), linear-gradient(#f1f0eb 55%, var(--color-paper));
@@ -9,8 +10,9 @@
 .hung-canvas, .hung-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* a sideways drag takes hold of the cloth; an up or down swipe still scrolls the page */
 .hung-canvas canvas { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.hung-slot { flex: 1; min-height: 17rem; max-height: 54rem; pointer-events: none; }
-.hung-slot h1 { font-size: min(15vw, 24svh); line-height: .92; letter-spacing: -.045em; font-weight: 560; }
+/* the cloth stops at the size its lettering needs, and hangs midway in any room left over */
+.hung-slot { flex: 1; margin-block: auto; min-height: 15rem; max-height: calc(50cqw - 4.5rem); pointer-events: none; }
+.hung-slot h1 { font-size: min(13vw, 24svh); line-height: .92; letter-spacing: -.045em; font-weight: 560; }
 .hung-slot h1 span { display: block; }
 .hung-slot p { margin-top: 1rem; font-size: 1.15rem; font-weight: 500; }
 /* the plain name steps aside for the cloth, even if a slow load has already given up on motion */
@@ -19,11 +21,15 @@
 .hung-foot { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; pointer-events: none; }
 .hung-foot a { pointer-events: auto; }
 .hung-summary { color: #54544f; font-size: clamp(1.1rem, 1.48vw, 1.5rem); line-height: 1.4; letter-spacing: -.018em; max-width: 25em; text-wrap: balance; }
+.hung-site { display: inline-flex; align-items: center; gap: .4rem; padding-block: .6rem; margin-bottom: -.6rem; font-size: 1rem; font-weight: 500; }
+.hung-site svg { transition: translate .4s var(--ease-expo); }
 .hung-links { display: flex; align-items: center; gap: .25rem; flex: none; }
 .hung-links a { display: inline-grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; transition: translate .45s var(--ease-expo), background-color .25s, color .25s; }
 .hung-links .hung-work { display: flex; gap: 1.55rem; margin-left: 1rem; padding: 1rem 1.55rem; border-radius: 99rem; background: var(--color-ink); color: white; font-weight: 500; font-size: 1rem; white-space: nowrap; }
 .hung-work svg { color: var(--color-lime); transition: translate .4s var(--ease-expo); }
 @media (hover: hover) {
+  .hung-site:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .hung-site:hover svg { translate: 2px -2px; }
   .hung-links a:not(.hung-work):hover { translate: 0 -3px; }
   .hung-links .hung-work:hover { background: var(--color-lime); color: var(--color-ink); }
   .hung-work:hover svg { color: inherit; translate: 0 3px; }
@@ -36,17 +42,17 @@
 
 @media (max-width: 47.99rem) {
   .hung { padding-top: 6rem; }
-  .hung-slot { max-height: 27rem; }
   .hung-foot { flex-direction: column; align-items: flex-start; }
   .hung-links { width: 100%; }
   .hung-links .hung-work { order: -1; margin: 0 1rem 0 0; }
 }
-/* between a phone and a tablet the cloth uses the height it has */
-@media (min-width: 30rem) and (max-width: 47.99rem) and (orientation: portrait) { .hung-slot { max-height: 40rem; } }
+/* upright screens stack the name under its label, which needs a taller cloth */
+@media (max-width: 60rem) and (orientation: portrait) {
+  .hung-slot { flex: none; height: calc(66cqw + 2.5rem); min-height: 0; max-height: none; }
+}
 /* the smallest phones: everything still lands on the first screen */
 @media (max-width: 22rem) and (max-height: 38rem) {
   .hung { padding-block: 5.25rem 1.25rem; gap: 1.75rem; }
-  .hung-slot { min-height: 14rem; }
   .hung-summary { font-size: 1rem; }
   .hung-foot { gap: 1rem; }
   .hung-links .hung-work { margin-right: .4rem; padding: .85rem 1.3rem; gap: 1rem; }
@@ -54,13 +60,15 @@
 /* very large monitors */
 @media (min-width: 120rem) and (min-height: 66rem) {
   .hung { padding-inline: max(var(--gutter), (100% - 116rem) / 2); }
-  .hung-slot { max-height: 66rem; }
 }
 @media (max-height: 34rem) and (orientation: landscape) {
-  .hung { padding: 5rem var(--gutter) 1.25rem; gap: 1.5rem; }
-  .hung-slot { min-height: 9.5rem; }
+  .hung { padding: 5rem var(--gutter) 1rem; gap: 1.25rem; }
+  .hung-slot { min-height: 8.5rem; }
+  .hung-slot h1 { font-size: 18svh; } /* the plain name under the cloth sets the height here */
+  .hung-slot p { margin-top: .25rem; font-size: 1rem; }
   .hung-foot { flex-direction: row; align-items: center; }
   .hung-summary { font-size: .95rem; }
+  .hung-site { font-size: .9rem; padding-block: .35rem; margin-bottom: -.35rem; }
   .hung-links { width: auto; }
   .hung-links .hung-work { padding: .7rem 1.1rem; gap: .9rem; margin-right: .5rem; }
 }
