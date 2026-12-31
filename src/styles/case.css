@@ -94,7 +94,9 @@
 }
 
 /* ── 404 ──────────────────────────────────────────────────────────────── */
-.nf { min-height: 100svh; display: grid; align-content: center; gap: 2rem; padding-block: 8rem 4rem; }
+.nf { min-height: 100svh; display: grid; align-items: center; gap: 5rem 3rem; padding-block: 8rem 5rem; overflow: clip; }
+.nf-copy { display: grid; gap: 2rem; justify-items: start; }
+@media (min-width: 60rem) { .nf { grid-template-columns: 1.1fr 1fr; } }
 .nf-lead { max-width: 28ch; color: var(--color-grey); }
 
 /* ── Section pill (phones and tablets) ───────────────────────────────── */

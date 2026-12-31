@@ -16,7 +16,8 @@ npm run typecheck
 - `src/content/projects.ts`: projects and the case-study text, which renders `/work/[slug]`.
 - `public/img/`: real product captures (light theme).
 - `src/components/chrome/`: shared frame (menu, page transitions, smooth scroll, motion choreographer, cursor, magnetic buttons).
-- `src/components/hero/Hero.tsx`: the introduction and its playable desktop companion.
+- `src/components/hero/`: the introduction. The name is printed on a simulated cloth (`cloth.ts` moves it, `scene.ts` and `shaders.ts` draw it, `print.ts` is the artwork). Plain text without WebGL.
+- `src/components/game/`: the computer that plays Bug Hop, on the 404 page.
 - `src/styles/`: component styles; tokens are in `src/app/globals.css`.
 
 Pages stay server-rendered and declare motion with data attributes (`data-split`, `data-reveal`, `data-stagger`, `data-parallax`, `data-draw`). One client component, `Choreographer`, wires them up on each route. Everything respects `prefers-reduced-motion`.

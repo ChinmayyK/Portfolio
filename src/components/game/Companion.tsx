@@ -22,7 +22,7 @@ export default function Companion({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const button = control.current!;
-    const section = button.closest("section")!;
+    const section = button.closest("main")!;
     const media = matchMedia("(prefers-reduced-motion: no-preference) and (pointer: fine)");
     const reset = () => {
       button.style.removeProperty("--look-x");
