@@ -68,7 +68,7 @@ export default function Header() {
     <>
       <header className="topbar frame">
         <TLink href="/" label="Index" className="topbar-mark" aria-label={`${SITE.name}, home`}>
-          {/* the CK. monogram, the same file as the favicon */}
+          {/* the CK monogram, the same file as the favicon */}
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, SVG */}
           <img src="/icon.svg" alt="" width={64} height={64} />
         </TLink>
