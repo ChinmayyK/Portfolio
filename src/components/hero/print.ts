@@ -14,22 +14,29 @@ export function drawPrint(o: { w: number; h: number; scale: number; name: string
   g.fillStyle = "#00000008"; g.fillRect(0, 0, w, hem); g.fillRect(0, h - hem, w, hem); g.fillRect(0, 0, hem, h); g.fillRect(w - hem, 0, hem, h);
   g.strokeStyle = "#8d897c"; g.setLineDash([4, 2.6]); g.strokeRect(hem - 3, hem - 3, w - hem * 2 + 6, h - hem * 2 + 6); g.setLineDash([]);
 
-  const [first, last] = o.name.split(" "), wide = w / h > 1.75, pad = Math.max(hem * 1.9, w * 0.03);
+  const [first, last] = o.name.split(" "), pad = Math.max(hem * 1.7, w * 0.028);
   g.textBaseline = "alphabetic"; g.fillStyle = COLORS.ink;
   const type = (size: number, weight = 560, spacing = -0.045) => { g.font = `${weight} ${size}px ${font}`; g.letterSpacing = `${size * spacing}px`; };
   type(100);
-  const widest = Math.max(g.measureText(first).width, g.measureText(last).width) / 100;
-  const size = wide ? Math.min(h * 0.5, (w * 0.62) / widest) : Math.min((w - pad * 2) / widest, h * 0.4);
+  const long1 = g.measureText(first).width / 100, long2 = g.measureText(last).width / 100, widest = Math.max(long1, long2);
+
+  // The name is set as large as the cloth allows, in whichever arrangement makes it larger:
+  // stepped, with the label tucked in beside the last name, or stacked under the label.
+  const CAP = 0.72, LEAD = 0.93, tag = Math.max(42, Math.min(66, w * 0.052)), sag = h * 0.03;
+  const stepped = Math.min((h - pad * 2 - sag) / (CAP + LEAD), (w - pad * 2 - tag * 3.4) / long2);
+  const stacked = Math.min((w - pad * 2) / widest, (h - pad * 2 - sag - tag) / (CAP + LEAD + 0.24));
+  const wide = stepped >= stacked, size = wide ? stepped : stacked;
+  const block = size * (CAP + LEAD) + (wide ? 0 : tag + size * 0.24), from = (h - block + sag) / 2;
+  const low = from + block, top = low - size * LEAD;
   type(size);
-  const cap = size * 0.72, low = h - pad - size * 0.015, top = wide ? pad + cap + h * 0.025 : low - size * 0.93;
   g.fillText(first, pad - size * 0.05, top);
-  g.fillText(last, wide ? w - pad - g.measureText(last).width - size * 0.02 : pad - size * 0.05, low);
+  g.fillText(last, wide ? w - pad - long2 * size - size * 0.02 : pad - size * 0.05, low);
 
   // the sewn label
-  const lh = Math.max(40, Math.min(58, h * 0.14)), fs = lh * 0.29;
+  const lh = tag, fs = lh * 0.29;
   type(fs, 560, -0.01);
   const lw = Math.max(g.measureText(o.role).width, g.measureText(o.place).width) + lh * 0.72;
-  const lx = pad, ly = wide ? low - lh : pad + 4;
+  const lx = pad, ly = wide ? low - lh : from;
   g.save(); g.shadowColor = "#0005"; g.shadowBlur = 4 * scale; g.shadowOffsetY = 1.5 * scale; g.shadowOffsetX = scale;
   g.fillStyle = COLORS.label; g.fillRect(lx, ly, lw, lh); g.restore();
   g.strokeStyle = "#5f7016"; g.lineWidth = 1.1; g.setLineDash([3.4, 2.4]); g.strokeRect(lx + 3.5, ly + 3.5, lw - 7, lh - 7); g.setLineDash([]);

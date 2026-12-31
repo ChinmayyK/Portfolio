@@ -19,14 +19,17 @@ export default function HungName({ name, role, place, children }: Words & { chil
     let stop = () => {}, gone = false;
     const plain = () => { section.dataset.name = "plain"; };
     holder.current!.append(canvas);
-    const family = getComputedStyle(section).fontFamily;
-    Promise.all([import("./scene"), document.fonts.load(`560 100px ${family}`)])
+    // Wait for the site's own font only. The names after it include a fallback built on Arial, which Android
+    // doesn't have, and one missing font fails the whole request. Without the font the cloth still hangs.
+    const family = getComputedStyle(section).fontFamily.split(",")[0];
+    const font = document.fonts.load(`560 100px ${family}`).catch(() => {});
+    Promise.all([import("./scene"), font])
       .then(([{ hangCloth }]) => {
         if (gone) return;
         stop = hangCloth(section, el, canvas, { name, role, place }, plain);
         section.dataset.name = "hung";
       })
-      .catch(plain);
+      .catch((error) => { console.warn("The name is shown as plain text:", error); plain(); });
     return () => {
       gone = true; stop();
       canvas.getContext("webgl2")?.getExtension("WEBGL_lose_context")?.loseContext();

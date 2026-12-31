@@ -1,7 +1,10 @@
-import { ArrowDownIcon, GithubLogoIcon, LinkedinLogoIcon } from "@phosphor-icons/react/ssr";
+import { ArrowDownIcon, ArrowUpRightIcon, GithubLogoIcon, LinkedinLogoIcon } from "@phosphor-icons/react/ssr";
 import { SITE } from "@/content/site";
+import { PROJECTS } from "@/content/projects";
 import { TLink } from "@/components/chrome/Transition";
 import HungName from "./HungName";
+
+const linkAll = PROJECTS[0].links.find((l) => l.label === "Website")!.href;
 
 export default function Hero() {
   const [first, last] = SITE.name.split(" ");
@@ -12,9 +15,14 @@ export default function Hero() {
         <p>Software engineer, Mumbai, India</p>
       </HungName>
       <div className="hung-foot">
-        <p className="hung-summary">
-          I built <TLink href="/work/link-all" label="Link All" className="ulink">Link All</TLink> so your phone and computer work as one, without the cloud.
-        </p>
+        <div className="hung-about">
+          <p className="hung-summary">
+            I built <TLink href="/work/link-all" label="Link All" className="ulink">Link All</TLink> so your phone and computer work as one, without the cloud.
+          </p>
+          <a href={linkAll} className="hung-site">
+            {linkAll.replace("https://", "")} <ArrowUpRightIcon size={16} weight="bold" aria-hidden="true" />
+          </a>
+        </div>
         <div className="hung-links">
           <a href={SITE.github} aria-label="GitHub" title="GitHub"><GithubLogoIcon size={28} weight="fill" aria-hidden="true" /></a>
           <a href={SITE.linkedin} aria-label="LinkedIn" title="LinkedIn"><LinkedinLogoIcon size={28} weight="fill" aria-hidden="true" /></a>
